@@ -1,0 +1,36 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : group_dispatcher
+Version: X-2025.06-SP2
+Date   : Sat Dec 12 03:43:33 2026
+****************************************
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: lift1_up_calls_reg[5]
+              (rising edge-triggered flip-flop)
+  Endpoint: lift1_up_calls[5]
+            (output port clocked by virt_clk)
+  Path Group: (none)
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  group_dispatcher   5K_hvratio_1_1        NangateOpenCellLibrary
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  lift1_up_calls_reg[5]/CK (DFFR_X1)       0.00       0.00 r
+  lift1_up_calls_reg[5]/Q (DFFR_X1)        0.11       0.11 r
+  lift1_up_calls[5] (out)                  0.00       0.12 r
+  data arrival time                                   0.12
+  -----------------------------------------------------------
+  (Path is unconstrained)
+
+
+1

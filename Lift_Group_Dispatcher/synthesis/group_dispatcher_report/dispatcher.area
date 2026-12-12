@@ -1,0 +1,59 @@
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Error: Could not read the following target libraries:
+NangateOpenCellLibrary_typical.db 
+ (UIO-3)
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Module: DW01_cmp2_width3, Ports: 10, Input: 8, Output: 2, Inout: 0
+Module: DW01_cmp2_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Module: DW01_sub_width4, Ports: 14, Input: 9, Output: 5, Inout: 0
+Module: DW01_sub_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Module: DW01_add_width32, Ports: 98, Input: 65, Output: 33, Inout: 0
+Module: DW01_add_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Module: DW01_cmp2_width32, Ports: 68, Input: 66, Output: 2, Inout: 0
+Module: DW01_cmp2_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Module: DW01_dec_width4, Ports: 8, Input: 4, Output: 4, Inout: 0
+Module: DW01_dec_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+Warning: Can't read link_library file 'NangateOpenCellLibrary_typical.db'. (UID-3)
+ 
+****************************************
+Report : area
+Design : group_dispatcher
+Version: X-2025.06-SP2
+Date   : Sat Dec 12 03:20:12 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'group_dispatcher' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    gtech (File: /home/stic16/Synopsys/installer/synthesis/syn/X-2025.06-SP2/libraries/syn/gtech.db)
+
+Number of ports:                        11210
+Number of nets:                         17814
+Number of cells:                         5566
+Number of combinational cells:           4912
+Number of sequential cells:               156
+Number of macros/black boxes:               0
+Number of buf/inv:                        608
+Number of references:                      28
+
+Combinational area:                  0.000000
+Buf/Inv area:                        0.000000
+Noncombinational area:               0.000000
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                     0.000000
+Total area:                 undefined
+
+Information: This design contains unmapped logic. (RPT-7)
+1

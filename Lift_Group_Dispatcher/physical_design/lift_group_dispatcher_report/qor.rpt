@@ -1,0 +1,64 @@
+****************************************
+Report : qor
+Design : group_dispatcher
+Version: X-2025.06-SP2
+Date   : Sat Dec 12 03:57:58 2026
+****************************************
+
+
+
+Cell Count
+----------------------------------------
+Hierarchical Cell Count:              0
+Hierarchical Port Count:              0
+Leaf Cell Count:                    895
+Buf/Inv Cell Count:                 124
+Buf Cell Count:                       8
+Inv Cell Count:                     116
+Combinational Cell Count:           835
+   Single-bit Isolation Cell Count:                        0
+   Multi-bit Isolation Cell Count:                         0
+   Isolation Cell Banking Ratio:                           0.00%
+   Single-bit Level Shifter Cell Count:                    0
+   Multi-bit Level Shifter Cell Count:                     0
+   Level Shifter Cell Banking Ratio:                       0.00%
+   Single-bit ELS Cell Count:                              0
+   Multi-bit ELS Cell Count:                               0
+   ELS Cell Banking Ratio:                                 0.00%
+Sequential Cell Count:               60
+   Integrated Clock-Gating Cell Count:                     0
+   Sequential Macro Cell Count:                            0
+   Single-bit Sequential Cell Count:                       60
+   Multi-bit Sequential Cell Count:                        0
+   Sequential Cell Banking Ratio:                          0.00%
+   BitsPerflop:                                            1.00
+Macro Count:                          0
+----------------------------------------
+
+
+Area
+----------------------------------------
+Combinational Area:              824.60
+Noncombinational Area:           319.20
+Buf/Inv Area:                     69.16
+Total Buffer Area:                 6.65
+Total Inverter Area:              62.51
+Macro/Black Box Area:              0.00
+Net Area:                             0
+Net XLength:                    3845.96
+Net YLength:                    3893.61
+----------------------------------------
+Cell Area (netlist):                           1143.80
+Cell Area (netlist and physical only):         1143.80
+Net Length:                     7739.56
+
+
+Design Rules
+----------------------------------------
+Total Number of Nets:               983
+Nets with Violations:                 0
+Max Trans Violations:                 0
+Max Cap Violations:                   0
+----------------------------------------
+
+1

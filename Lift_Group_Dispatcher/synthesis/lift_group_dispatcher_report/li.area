@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : group_dispatcher
+Version: X-2025.06-SP2
+Date   : Sat Dec 12 03:43:33 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/stic16/Synopsys/PDKs/NanGate45-Synopsys-Enablement/NanGate45/db/NangateOpenCellLibrary_typical.db)
+
+Number of ports:                           86
+Number of nets:                          1000
+Number of cells:                          914
+Number of combinational cells:            854
+Number of sequential cells:                60
+Number of macros/black boxes:               0
+Number of buf/inv:                        143
+Number of references:                      15
+
+Combinational area:                843.752000
+Buf/Inv area:                       81.928000
+Noncombinational area:             319.200010
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  1162.952010
+Total area:                 undefined
+1

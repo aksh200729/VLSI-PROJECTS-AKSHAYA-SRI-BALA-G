@@ -1,0 +1,68 @@
+****************************************
+Report : power
+        -significant_digits 2
+Design : group_dispatcher
+Version: X-2025.06-SP2
+Date   : Sat Dec 12 03:57:58 2026
+****************************************
+Information: Activity propagation will be performed for scenario default.
+Information: Doing activity propagation for mode 'default' and corner 'default' with effort level 'medium'. (POW-024)
+Information: Timer-derived activity data is cached on scenario default (POW-052)
+Infomation: Fast mode activity propagation power.rtl_activity_annotation setup is ignored. Always use accurate mode.
+Information: Running switching activity propagation in scalar mode!
+
+ **** Information : No. of simulation cycles = 6 ****
+Mode: default
+Corner: default
+Scenario: default
+Voltage: 1.10
+Temperature: 25.00
+
+Voltage Unit         : 1V
+Capacitance Unit     : 1fF
+Time Unit            : 1ns
+Temperature Unit     : 1C
+Dynamic Power Unit   : 1nW
+Leakage Power Unit   : 1nW
+
+Switched supply net power scaling:
+scaling for leakage power
+
+Supply nets:
+VDD (power) probability 1.00 (default)
+VSS (ground) probability 1.00 (default)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell pending_up_reg[5] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.006962 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell pending_up_reg[4] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.006828 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell pending_up_reg[3] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.005722 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell pending_up_reg[2] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.006046 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell pending_up_reg[1] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.003452 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell pending_up_reg[0] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.006676 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell owner_up_reg[0][1] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.006657 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell owner_up_reg[0][0] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.006638 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CK on cell lift2_up_calls_reg[0] for parameter Tinp. Lowest table value = inf, highest table value = inf, value = 0.007095 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port QN on cell lift2_up_calls_reg[0] for parameter Cout. Lowest table value = 0.000366, highest table value = 0.060272, value = 0.000000 (POW-046)
+Note - message 'POW-046' limit (10) exceeded. Remainder will be suppressed.
+
+  Cell Internal Power    = 3.81e+04 nW ( 51.0%)
+  Net Switching Power    = 3.66e+04 nW ( 49.0%)
+Total Dynamic Power      = 7.46e+04 nW (100.0%)
+
+Cell Leakage Power       = 2.43e+04 nW
+
+
+  Attributes
+  ----------
+      u  -  User defined power group
+
+Power Group         Internal Power        Switching Power          Leakage Power            Total Power    (   %  )    Attrs
+-----------------------------------------------------------------------------------------------------------------------------
+io_pad                    0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+memory                    0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+black_box                 0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+clock_network             0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+register                  0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+sequential                5.83e+03               1.49e+02               4.81e+03               1.08e+04    ( 10.9%)         
+combinational             3.22e+04               3.64e+04               1.95e+04               8.81e+04    ( 89.1%)         
+-----------------------------------------------------------------------------------------------------------------------------
+Total                     3.81e+04 nW            3.66e+04 nW            2.43e+04 nW            9.89e+04 nW
+1
