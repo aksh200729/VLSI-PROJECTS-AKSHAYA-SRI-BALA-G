@@ -1,10 +1,3 @@
-
-`timescale 1ns/1ps
-
-// ============================================================
-// TWO-LIFT GROUP DISPATCHER
-// ============================================================
-
 module group_dispatcher #(
     parameter integer NUM_FLOORS = 6,
     parameter integer FLOOR_WIDTH = $clog2(NUM_FLOORS)
@@ -38,12 +31,12 @@ module group_dispatcher #(
     output reg [NUM_FLOORS-1:0] pending_down
 );
 
-    // Direction encoding
+
     localparam IDLE = 2'b00;
     localparam UP   = 2'b01;
     localparam DOWN = 2'b10;
 
-    // Owner encoding
+ 
     localparam NONE  = 2'b00;
     localparam LIFT1 = 2'b01;
     localparam LIFT2 = 2'b10;
@@ -74,7 +67,7 @@ module group_dispatcher #(
         end
         else begin
 
-            // Remove completed calls
+        
             for (i = 0; i < NUM_FLOORS; i = i + 1) begin
 
                 if (lift1_served_up[i] || lift2_served_up[i]) begin
@@ -89,7 +82,7 @@ module group_dispatcher #(
 
             end
 
-            // Assign new UP calls
+           
             for (i = 0; i < NUM_FLOORS; i = i + 1) begin
 
                 if (hall_up[i] && !pending_up[i] &&
@@ -106,7 +99,7 @@ module group_dispatcher #(
                     score1 = distance1;
                     score2 = distance2;
 
-                    // Direction penalties
+               
                     if (lift1_direction == DOWN && lift1_floor <= i)
                         score1 = score1 + 4;
 
@@ -119,7 +112,7 @@ module group_dispatcher #(
                     if (lift2_direction == UP && lift2_floor > i)
                         score2 = score2 + 4;
 
-                    // Availability penalties
+              
                     if (!lift1_available)
                         score1 = 10000;
 
@@ -133,7 +126,7 @@ module group_dispatcher #(
                 end
             end
 
-            // Assign new DOWN calls
+        
             for (i = 0; i < NUM_FLOORS; i = i + 1) begin
 
                 if (hall_down[i] && !pending_down[i] &&
@@ -175,7 +168,6 @@ module group_dispatcher #(
                 end
             end
 
-            // Update lift assignment masks
             for (i = 0; i < NUM_FLOORS; i = i + 1) begin
 
                 if (owner_up[i] == LIFT1)
@@ -203,13 +195,6 @@ module group_dispatcher #(
     end
 
 endmodule
-
-
-// ============================================================
-// INDIVIDUAL LIFT CONTROLLER
-// Instantiate this module twice.
-// ============================================================
-
 module lift_car #(
     parameter integer NUM_FLOORS = 6,
     parameter integer FLOOR_WIDTH = $clog2(NUM_FLOORS),
@@ -311,7 +296,6 @@ module lift_car #(
     assign request_above = above_found;
     assign request_below = below_found;
 
-    // Safety supervisor and output interlocks
     assign available =
         !safety_fault &&
         !emergency_stop &&
@@ -346,7 +330,6 @@ module lift_car #(
         end
     end
 
-    // Main lift FSM
     always @(posedge clk or posedge reset) begin
 
         if (reset) begin
@@ -378,7 +361,7 @@ module lift_car #(
             door_open_command <= 0;
             door_close_command <= 0;
 
-            // Capture cabin requests
+         
             cabin_pending <= cabin_pending | cabin_request;
 
             if (emergency_stop || safety_fault ||
@@ -515,7 +498,7 @@ module lift_car #(
 
                         door_open_command <= 1;
 
-                        // Sensor confirms fully open
+                        
                         if (door_open_sensor) begin
                             timer_count <= 0;
                             state <= WAITING;
@@ -553,13 +536,13 @@ module lift_car #(
 
                         door_close_command <= !door_obstruction;
 
-                        // Obstruction: reopen
+                    
                         if (door_obstruction) begin
                             timer_count <= 0;
                             state <= OPENING;
                         end
 
-                        // Closed and locked confirmation
+                 
                         else if (door_closed_locked) begin
                             timer_count <= 0;
 
@@ -611,7 +594,7 @@ module lift_car #(
 
                 endcase
 
-                // Motor outputs are allowed only when safe
+        
                 if (available && !overload &&
                     door_closed_locked) begin
 
