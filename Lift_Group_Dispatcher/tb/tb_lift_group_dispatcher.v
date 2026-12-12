@@ -3,15 +3,14 @@
 
 module tb_lift_group_dispatcher;
 
-    // Clock and reset
     reg clk;
     reg reset;
 
-    // Hall requests
+   
     reg [5:0] hall_up;
     reg [5:0] hall_down;
 
-    // Lift 1 signals
+
     wire [2:0] lift1_floor;
     wire [1:0] lift1_direction;
     wire lift1_available;
@@ -30,7 +29,6 @@ module tb_lift_group_dispatcher;
     wire [5:0] lift1_up_calls;
     wire [5:0] lift1_down_calls;
 
-    // Lift 2 signals
     wire [2:0] lift2_floor;
     wire [1:0] lift2_direction;
     wire lift2_available;
@@ -49,11 +47,11 @@ module tb_lift_group_dispatcher;
     wire [5:0] lift2_up_calls;
     wire [5:0] lift2_down_calls;
 
-    // Dispatcher status
+
     wire [5:0] pending_up;
     wire [5:0] pending_down;
 
-    // Lift input controls
+  
     reg floor_tick1;
     reg floor_tick2;
 
@@ -90,13 +88,7 @@ module tb_lift_group_dispatcher;
     reg door_fault_reset1;
     reg door_fault_reset2;
 
-    // Clock generation
     always #5 clk = ~clk;
-
-    // =====================================================
-    // GROUP DISPATCHER
-    // =====================================================
-
     group_dispatcher dispatcher (
 
         .clk(clk),
@@ -129,11 +121,6 @@ module tb_lift_group_dispatcher;
         .pending_up(pending_up),
         .pending_down(pending_down)
     );
-
-    // =====================================================
-    // LIFT 1
-    // =====================================================
-
     lift_car #(
         .NUM_FLOORS(6),
         .DOOR_OPEN_CYCLES(3),
@@ -182,11 +169,6 @@ module tb_lift_group_dispatcher;
         .served_up(lift1_served_up),
         .served_down(lift1_served_down)
     );
-
-    // =====================================================
-    // LIFT 2
-    // =====================================================
-
     lift_car #(
         .NUM_FLOORS(6),
         .DOOR_OPEN_CYCLES(3),
@@ -235,11 +217,6 @@ module tb_lift_group_dispatcher;
         .served_up(lift2_served_up),
         .served_down(lift2_served_down)
     );
-
-    // =====================================================
-    // FLOOR TICK TASK
-    // =====================================================
-
     task pulse_floor1;
         begin
             @(negedge clk);
@@ -249,11 +226,6 @@ module tb_lift_group_dispatcher;
             floor_tick1 = 0;
         end
     endtask
-
-    // =====================================================
-    // MONITOR
-    // =====================================================
-
     always @(posedge clk) begin
         $display(
             "Time=%0t | L1 Floor=%0d | L1 Direction=%b | Motor UP=%b | Door Open=%b | Served UP=%b | Pending UP=%b",
@@ -266,36 +238,18 @@ module tb_lift_group_dispatcher;
             pending_up
         );
     end
-
-    // =====================================================
-    // TEST SEQUENCE
-    // =====================================================
-
     initial begin
 
-        // Waveform generation
         $dumpfile("lift_dispatcher.vcd");
         $dumpvars(0, tb_lift_group_dispatcher);
-
-        // Initialize clock
         clk = 0;
-
-        // Initialize reset
         reset = 1;
-
-        // No hall requests initially
         hall_up = 0;
         hall_down = 0;
-
-        // No cabin requests
         cabin_request1 = 0;
         cabin_request2 = 0;
-
-        // Floor movement controls
         floor_tick1 = 0;
         floor_tick2 = 0;
-
-        // Safety inputs
         emergency_stop1 = 0;
         emergency_stop2 = 0;
 
@@ -314,7 +268,6 @@ module tb_lift_group_dispatcher;
         position_sensor_fault1 = 0;
         position_sensor_fault2 = 0;
 
-        // Door inputs
         door_obstruction1 = 0;
         door_obstruction2 = 0;
 
@@ -326,16 +279,10 @@ module tb_lift_group_dispatcher;
 
         door_fault_reset1 = 0;
         door_fault_reset2 = 0;
-
-        // Release reset
         repeat(3) @(negedge clk);
         reset = 0;
 
         repeat(2) @(negedge clk);
-
-        // -------------------------------------------------
-        // TEST 1: Give UP request at floor 3
-        // -------------------------------------------------
 
         $display("\nTEST 1: UP request at floor 3");
 
@@ -343,8 +290,6 @@ module tb_lift_group_dispatcher;
 
         @(negedge clk);
         hall_up = 0;
-
-        // Wait for dispatcher assignment
         wait(lift1_up_calls[3] == 1'b1);
 
         if (lift1_up_calls[3] && !lift2_up_calls[3])
@@ -352,17 +297,9 @@ module tb_lift_group_dispatcher;
         else
             $fatal(1, "FAIL: Incorrect lift assignment");
 
-        // -------------------------------------------------
-        // TEST 2: Lift 1 starts moving UP
-        // -------------------------------------------------
-
         wait(lift1_direction == 2'b01);
 
         $display("PASS: Lift 1 started moving UP");
-
-        // -------------------------------------------------
-        // TEST 3: Move from floor 0 to floor 3
-        // -------------------------------------------------
 
         $display("\nTEST 3: Lift 1 travelling to floor 3");
 
@@ -374,48 +311,28 @@ module tb_lift_group_dispatcher;
 
         $display("PASS: Lift 1 reached floor 3");
 
-        // Wait for served feedback
         wait(lift1_served_up[3] == 1'b1);
 
         $display("PASS: Lift 1 served the UP request");
 
-        // -------------------------------------------------
-        // TEST 4: Door opening
-        // -------------------------------------------------
-
         wait(lift1_door_open_cmd == 1'b1);
 
         $display("Lift 1 door opening");
-
-        // Model door opening sensor
         @(negedge clk);
         door_closed_locked1 = 0;
         door_open_sensor1 = 1;
 
-        // Wait until door starts closing
+       
         wait(lift1_door_close_cmd == 1'b1);
 
         $display("Lift 1 door closing");
-
-        // Model door fully closed and locked
         @(negedge clk);
         door_open_sensor1 = 0;
         door_closed_locked1 = 1;
-
-        // -------------------------------------------------
-        // TEST 5: Lift returns to IDLE
-        // -------------------------------------------------
-
         wait(lift1_direction == 2'b00);
 
         $display("PASS: Lift returned to IDLE");
-
-        // Allow dispatcher to clear assignment masks
         repeat(3) @(negedge clk);
-
-        // -------------------------------------------------
-        // TEST 6: Pending request cleared
-        // -------------------------------------------------
 
         if (pending_up[3] == 0)
             $display("PASS: Dispatcher cleared the served request");
@@ -426,17 +343,11 @@ module tb_lift_group_dispatcher;
             $display("PASS: Lift 1 assignment cleared");
         else
             $fatal(1, "FAIL: Lift 1 assignment was not cleared");
-
-        $display("\n====================================");
         $display("       ALL TESTS PASSED");
-        $display("====================================\n");
-
         #20;
         $finish;
 
     end
-
-    // Simulation timeout
     initial begin
         #5000;
         $fatal(1, "FAIL: Simulation timeout");
